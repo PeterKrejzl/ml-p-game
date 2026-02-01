@@ -1,0 +1,34 @@
+{
+  "crosshair": {
+    "default": {
+      "size": 25,
+      "lineWidth": 2,
+      "centerDotRadius": 3,
+      "glowOffset": 5,
+      "color": "#42C9F2",
+      "glowColor": "rgba(66, 201, 242, 0.3)"
+    },
+    "shooting": {
+      "color": "#7c2df0",
+      "glowColor": "rgba(124, 45, 240, 0.5)"
+    },
+    "shotgun": {
+      "size": 45,
+      "centerDotRadius": 5,
+      "color": "#f6d84e",
+      "glowColor": "rgba(246, 216, 78, 0.5)",
+      "shootingGlowColor": "rgba(246, 216, 78, 0.8)",
+      "hitAreaColor": "rgba(246, 216, 78, 0.1)",
+      "hitAreaBorder": "rgba(246, 216, 78, 0.4)"
+    },
+    "cooldown": {
+      "color": "rgba(102, 102, 255, 0.5)",
+      "lineWidth": 2,
+      "radiusOffset": 10
+    }
+  },
+  "hitRadius": {
+    "default": 15,
+    "shotgun": 50
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "targets": {
+    "easy": {
+      "name": "Easy Target",
+      "color": "#42C9F2",
+      "glowColor": "rgba(66, 201, 242, 0.5)",
+      "speed": 1.5,
+      "points": 10,
+      "radius": 45,
+      "spawnWeight": 40,
+      "description": "Large, slow cyan target - easiest to hit"
+    },
+    "medium": {
+      "name": "Medium Target",
+      "color": "#6666FF",
+      "glowColor": "rgba(102, 102, 255, 0.5)",
+      "speed": 2.5,
+      "points": 25,
+      "radius": 35,
+      "spawnWeight": 35,
+      "description": "Medium indigo target - moderate difficulty"
+    },
+    "hard": {
+      "name": "Hard Target",
+      "color": "#7c2df0",
+      "glowColor": "rgba(124, 45, 240, 0.5)",
+      "speed": 4,
+      "points": 50,
+      "radius": 25,
+      "spawnWeight": 20,
+      "description": "Small, fast violet target - challenging"
+    },
+    "bonus": {
+      "name": "Bonus Target",
+      "color": "#00a19a",
+      "glowColor": "rgba(0, 161, 154, 0.5)",
+      "speed": 5.5,
+      "points": 100,
+      "radius": 18,
+      "spawnWeight": 5,
+      "description": "Tiny, very fast teal target - high reward"
+    },
+    "powerup": {
+      "name": "Power-Up Target",
+      "color": "#f6d84e",
+      "glowColor": "rgba(246, 216, 78, 0.6)",
+      "speed": 2,
+      "points": 0,
+      "radius": 45,
+      "spawnWeight": 10,
+      "isPowerUp": true,
+      "description": "Yellow bonus circle - grants power-ups instead of points"
+    }
+  },
+  "rendering": {
+    "outerRingLineWidth": 3,
+    "innerCircleOpacity": 0.3,
+    "centerDotSizeRatio": 0.2,
+    "glowSizeOffset": 10,
+    "pulseAmount": 0.1,
+    "powerUpPulseAmount": 0.15,
+    "powerUpGlowSizeOffset": 20,
+    "pointsFontSize": "14px",
+    "pointsFont": "bold 14px Arial",
+    "powerUpIconFont": "bold 18px Arial"
+  },
+  "hitAnimation": {
+    "duration": 1,
+    "expandMultiplier": 2,
+    "particleCount": 8,
+    "powerUpParticleCount": 12,
+    "particleSize": 4,
+    "popupFontSize": "24px",
+    "popupFont": "bold 24px Arial",
+    "popupOffsetY": 30
+  }
+}

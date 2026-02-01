@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a14"/>
+      <stop offset="50%" stop-color="#0d1a2e"/>
+      <stop offset="100%" stop-color="#0a0a14"/>
+    </linearGradient>
+    <linearGradient id="gridLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#42C9F2" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#42C9F2" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#42C9F2" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="cyberGlow" cx="50%" cy="100%" r="60%">
+      <stop offset="0%" stop-color="#00a19a" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#00a19a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg3)"/>
+  <!-- Cyber glow from bottom -->
+  <rect width="100%" height="100%" fill="url(#cyberGlow)"/>
+  <!-- Horizontal grid lines -->
+  <line x1="0" y1="200" x2="1920" y2="200" stroke="url(#gridLine)" stroke-width="1"/>
+  <line x1="0" y1="350" x2="1920" y2="350" stroke="url(#gridLine)" stroke-width="1"/>
+  <line x1="0" y1="500" x2="1920" y2="500" stroke="url(#gridLine)" stroke-width="1"/>
+  <line x1="0" y1="650" x2="1920" y2="650" stroke="url(#gridLine)" stroke-width="1"/>
+  <line x1="0" y1="800" x2="1920" y2="800" stroke="url(#gridLine)" stroke-width="1"/>
+  <line x1="0" y1="950" x2="1920" y2="950" stroke="url(#gridLine)" stroke-width="1"/>
+  <!-- Vertical grid lines -->
+  <line x1="200" y1="0" x2="200" y2="1080" stroke="#42C9F2" stroke-width="1" opacity="0.1"/>
+  <line x1="400" y1="0" x2="400" y2="1080" stroke="#42C9F2" stroke-width="1" opacity="0.1"/>
+  <line x1="600" y1="0" x2="600" y2="1080" stroke="#42C9F2" stroke-width="1" opacity="0.1"/>
+  <line x1="800" y1="0" x2="800" y2="1080" stroke="#42C9F2" stroke-width="1" opacity="0.1"/>
+  <line x1="1000" y1="0" x2="1000" y2="1080" stroke="#42C9F2" stroke-width="1" opacity="0.1"/>
+  <line x1="1200" y1="0" x2="1200" y2="1080" stroke="#42C9F2" stroke-width="1" opacity="0.1"/>
+  <line x1="1400" y1="0" x2="1400" y2="1080" stroke="#42C9F2" stroke-width="1" opacity="0.1"/>
+  <line x1="1600" y1="0" x2="1600" y2="1080" stroke="#42C9F2" stroke-width="1" opacity="0.1"/>
+  <line x1="1800" y1="0" x2="1800" y2="1080" stroke="#42C9F2" stroke-width="1" opacity="0.1"/>
+  <!-- Accent shapes -->
+  <polygon points="100,1080 300,900 500,1080" fill="#42C9F2" opacity="0.05"/>
+  <polygon points="1400,1080 1600,850 1800,1080" fill="#6666FF" opacity="0.05"/>
+  <!-- Stars -->
+  <circle cx="150" cy="100" r="1" fill="#ffffff" opacity="0.8"/>
+  <circle cx="350" cy="150" r="1.5" fill="#42C9F2" opacity="0.6"/>
+  <circle cx="550" cy="80" r="1" fill="#ffffff" opacity="0.7"/>
+  <circle cx="750" cy="180" r="2" fill="#6666FF" opacity="0.5"/>
+  <circle cx="950" cy="120" r="1" fill="#ffffff" opacity="0.9"/>
+  <circle cx="1150" cy="60" r="1.5" fill="#ffffff" opacity="0.6"/>
+  <circle cx="1350" cy="160" r="1" fill="#42C9F2" opacity="0.8"/>
+  <circle cx="1550" cy="90" r="2" fill="#ffffff" opacity="0.5"/>
+  <circle cx="1750" cy="140" r="1" fill="#ffffff" opacity="0.7"/>
+</svg>

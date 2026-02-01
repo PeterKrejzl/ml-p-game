@@ -1,0 +1,21 @@
+{
+  "game": {
+    "initialAmmo": 50,
+    "shootCooldownMs": 300,
+    "comboTimeoutMs": 2000,
+    "maxCombo": 10
+  },
+  "spawning": {
+    "initialIntervalMs": 1500,
+    "minIntervalMs": 500,
+    "difficultyIncreaseIntervalMs": 10000,
+    "difficultyDecreaseAmount": 100
+  },
+  "movement": {
+    "crosshairSmoothing": 0.3,
+    "targetSpawnEdges": ["top", "right", "bottom", "left"],
+    "targetDirectionVariation": 0.3,
+    "targetAreaMin": 0.2,
+    "targetAreaMax": 0.8
+  }
+}

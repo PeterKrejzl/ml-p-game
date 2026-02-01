@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finger Shooter Game</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Background layers for rotation -->
+        <div id="background-container">
+            <div id="background-current" class="background-layer"></div>
+            <div id="background-next" class="background-layer"></div>
+        </div>
+        
+        <!-- Hidden video element for camera feed -->
+        <video id="video" playsinline autoplay></video>
+        
+        <!-- Main game canvas -->
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- Camera preview (small) -->
+        <canvas id="camera-preview"></canvas>
+        
+        <!-- UI Overlay -->
+        <div id="ui-overlay">
+            <div id="logo-display">
+                <img src="assets/emplifi-logo.svg" alt="Emplifi" style="filter: brightness(0) invert(1); height: 30px;">
+            </div>
+            <div id="stats-display">
+                <div id="score-display">
+                    <span>Score: </span><span id="score">0</span>
+                </div>
+                <div id="ammo-display">
+                    <span>Ammo: </span><span id="ammo">50</span>
+                </div>
+                <div id="powerup-indicator" class="hidden"></div>
+            </div>
+        </div>
+        
+        <!-- Start Screen -->
+        <div id="start-screen">
+            <img src="assets/emplifi-logo.svg" alt="Emplifi" class="logo" style="filter: brightness(0) invert(1);">
+            <h1>Finger Shooter</h1>
+            <p>Point with your index finger to aim</p>
+            <p>Touch thumb + index finger together to fire!</p>
+            <button id="start-button">Start Game</button>
+            <p id="loading-status">Loading hand tracking...</p>
+            <a href="config.html" class="config-link">⚙️ Settings & Leaderboard</a>
+        </div>
+        
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="hidden">
+            <h1>Out of Ammo!</h1>
+            <p>Final Score: <span id="final-score">0</span></p>
+            
+            <div id="name-input-section">
+                <input type="text" id="player-name" placeholder="Enter your name" maxlength="15">
+                <button id="save-score-button">Save Score</button>
+            </div>
+            
+            <div id="leaderboard">
+                <h2>Top 5 Players</h2>
+                <ol id="leaderboard-list">
+                    <!-- Populated by JavaScript -->
+                </ol>
+                <button id="export-leaderboard-button" class="small-button">Export Scores</button>
+            </div>
+            
+            <button id="restart-button">Play Again</button>
+        </div>
+    </div>
+
+    <!-- MediaPipe Hands CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3.1675466124/drawing_utils.js"></script>
+
+    <!-- Game Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/leaderboard.js"></script>
+    <script src="js/backgroundManager.js"></script>
+    <script src="js/target.js"></script>
+    <script src="js/handTracker.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

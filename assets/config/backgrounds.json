@@ -1,0 +1,39 @@
+{
+  "backgrounds": [
+    {
+      "id": "space-1",
+      "name": "Deep Space",
+      "file": "assets/backgrounds/bg-space-1.svg",
+      "description": "Dark space with cyan glows and stars"
+    },
+    {
+      "id": "nebula-2",
+      "name": "Nebula",
+      "file": "assets/backgrounds/bg-nebula-2.svg",
+      "description": "Purple and cyan nebula clouds"
+    },
+    {
+      "id": "cyber-3",
+      "name": "Cyber Grid",
+      "file": "assets/backgrounds/bg-cyber-3.svg",
+      "description": "Cyberpunk grid with teal glow"
+    },
+    {
+      "id": "aurora-4",
+      "name": "Aurora",
+      "file": "assets/backgrounds/bg-aurora-4.svg",
+      "description": "Northern lights aurora waves"
+    },
+    {
+      "id": "galaxy-5",
+      "name": "Galaxy",
+      "file": "assets/backgrounds/bg-galaxy-5.svg",
+      "description": "Spiral galaxy center"
+    }
+  ],
+  "settings": {
+    "rotationIntervalMs": 20000,
+    "transitionDurationMs": 1000,
+    "transitionType": "fade"
+  }
+}

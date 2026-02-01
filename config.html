@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finger Shooter - Config</title>
+    <link rel="stylesheet" href="css/config.css">
+</head>
+<body>
+    <div id="config-container">
+        <header>
+            <img src="assets/emplifi-logo.svg" alt="Emplifi" class="logo">
+            <h1>Game Configuration</h1>
+            <a href="index.html" class="back-link">← Back to Game</a>
+        </header>
+
+        <main>
+            <!-- Leaderboard Section -->
+            <section id="leaderboard-section" class="config-section">
+                <h2>🏆 Leaderboard Management</h2>
+                
+                <div class="leaderboard-display">
+                    <h3>Current Top 5</h3>
+                    <ol id="leaderboard-list">
+                        <!-- Populated by JavaScript -->
+                    </ol>
+                </div>
+
+                <div class="button-group">
+                    <button id="export-btn" class="btn btn-primary">Export to JSON</button>
+                    <label class="btn btn-secondary">
+                        Import from JSON
+                        <input type="file" id="import-file" accept=".json" hidden>
+                    </label>
+                    <button id="clear-btn" class="btn btn-danger">Clear All Scores</button>
+                </div>
+
+                <div class="manual-entry">
+                    <h3>Add Score Manually</h3>
+                    <div class="input-row">
+                        <input type="text" id="manual-name" placeholder="Player name" maxlength="15">
+                        <input type="number" id="manual-score" placeholder="Score" min="0">
+                        <button id="add-score-btn" class="btn btn-primary">Add</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Game Settings Section -->
+            <section id="game-section" class="config-section">
+                <h2>🎮 Game Settings</h2>
+                
+                <div class="settings-grid">
+                    <div class="setting-item">
+                        <label for="initial-ammo">Initial Ammo</label>
+                        <input type="number" id="initial-ammo" min="10" max="200" value="50">
+                    </div>
+                    <div class="setting-item">
+                        <label for="shoot-cooldown">Shoot Cooldown (ms)</label>
+                        <input type="number" id="shoot-cooldown" min="100" max="1000" value="300">
+                    </div>
+                    <div class="setting-item">
+                        <label for="max-combo">Max Combo</label>
+                        <input type="number" id="max-combo" min="1" max="20" value="10">
+                    </div>
+                    <div class="setting-item">
+                        <label for="spawn-interval">Initial Spawn Interval (ms)</label>
+                        <input type="number" id="spawn-interval" min="500" max="3000" value="1500">
+                    </div>
+                    <div class="setting-item">
+                        <label for="min-spawn-interval">Min Spawn Interval (ms)</label>
+                        <input type="number" id="min-spawn-interval" min="200" max="1500" value="500">
+                    </div>
+                    <div class="setting-item">
+                        <label for="crosshair-smoothing">Crosshair Smoothing</label>
+                        <input type="range" id="crosshair-smoothing" min="0.1" max="1" step="0.1" value="0.3">
+                        <span id="smoothing-value">0.3</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Target Settings Section -->
+            <section id="targets-section" class="config-section">
+                <h2>🎯 Target Settings</h2>
+                
+                <div class="target-tabs">
+                    <button class="tab-btn active" data-target="easy">Easy</button>
+                    <button class="tab-btn" data-target="medium">Medium</button>
+                    <button class="tab-btn" data-target="hard">Hard</button>
+                    <button class="tab-btn" data-target="bonus">Bonus</button>
+                    <button class="tab-btn" data-target="powerup">Power-Up</button>
+                </div>
+
+                <div id="target-settings">
+                    <!-- Populated by JavaScript based on selected tab -->
+                </div>
+            </section>
+
+            <!-- Power-Up Settings Section -->
+            <section id="powerups-section" class="config-section">
+                <h2>⚡ Power-Up Settings</h2>
+                
+                <div class="powerup-tabs">
+                    <button class="powerup-tab-btn active" data-powerup="ammo">Ammo (+5)</button>
+                    <button class="powerup-tab-btn" data-powerup="shotgun">Shotgun</button>
+                    <button class="powerup-tab-btn" data-powerup="grenade">Grenade</button>
+                    <button class="powerup-tab-btn" data-powerup="machinegun">Machine Gun</button>
+                    <button class="powerup-tab-btn" data-powerup="laser">Laser</button>
+                    <button class="powerup-tab-btn" data-powerup="chain">Chain</button>
+                    <button class="powerup-tab-btn" data-powerup="nuke">Nuke</button>
+                    <button class="powerup-tab-btn" data-powerup="shield">Shield</button>
+                    <button class="powerup-tab-btn" data-powerup="timeslow">Time Slow</button>
+                </div>
+
+                <div id="powerup-settings">
+                    <!-- Populated by JavaScript based on selected tab -->
+                </div>
+            </section>
+
+            <!-- Actions -->
+            <section id="actions-section" class="config-section">
+                <div class="button-group center">
+                    <button id="save-config-btn" class="btn btn-success btn-large">Save All Settings</button>
+                    <button id="reset-config-btn" class="btn btn-secondary">Reset to Defaults</button>
+                    <button id="export-config-btn" class="btn btn-primary">Export Config</button>
+                    <label class="btn btn-secondary">
+                        Import Config
+                        <input type="file" id="import-config-file" accept=".json" hidden>
+                    </label>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Finger Shooter Game Configuration Panel</p>
+        </footer>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="js/configManager.js"></script>
+    <script src="js/configPage.js"></script>
+</body>
+</html>

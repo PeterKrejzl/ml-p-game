@@ -1,0 +1,75 @@
+{
+  "screens": {
+    "start": {
+      "title": "Finger Shooter",
+      "titleGradient": "linear-gradient(90deg, #42C9F2, #6666FF, #7c2df0)",
+      "titleFontSize": "72px",
+      "subtitleColor": "#b5b5b7",
+      "subtitleFontSize": "24px",
+      "instructions": [
+        "Point with your index finger to aim",
+        "Touch thumb + index finger together to fire!"
+      ]
+    },
+    "gameOver": {
+      "title": "Out of Ammo!",
+      "titleColor": "#7c2df0",
+      "titleFontSize": "64px",
+      "scoreFontSize": "36px",
+      "scoreColor": "#42C9F2"
+    }
+  },
+  "overlay": {
+    "logo": {
+      "height": "30px",
+      "filter": "brightness(0) invert(1)"
+    },
+    "scoreDisplay": {
+      "fontSize": "24px",
+      "labelColor": "#ffffff",
+      "valueColor": "#42C9F2"
+    },
+    "ammoDisplay": {
+      "fontSize": "24px",
+      "labelColor": "#ffffff",
+      "valueColor": "#42C9F2",
+      "lowAmmoColor": "#7c2df0",
+      "lowAmmoThreshold": 10
+    },
+    "powerUpIndicator": {
+      "fontSize": "20px",
+      "background": "rgba(246, 216, 78, 0.9)",
+      "textColor": "#111114",
+      "border": "#f6d84e"
+    }
+  },
+  "leaderboard": {
+    "title": "Top 5 Players",
+    "titleColor": "#42C9F2",
+    "titleFontSize": "24px",
+    "entryFontSize": "18px",
+    "rankColor": "#6666FF",
+    "nameColor": "#ffffff",
+    "scoreColor": "#42C9F2",
+    "currentPlayerHighlight": "rgba(66, 201, 242, 0.1)",
+    "maxEntries": 5
+  },
+  "input": {
+    "placeholder": "Enter your name",
+    "maxLength": 15,
+    "borderColor": "#42C9F2",
+    "focusBorderColor": "#6666FF",
+    "focusGlow": "rgba(102, 102, 255, 0.3)"
+  },
+  "cameraPreview": {
+    "width": 200,
+    "height": 150,
+    "borderColor": "rgba(66, 201, 242, 0.4)",
+    "borderRadius": 10,
+    "opacity": 0.8,
+    "position": {
+      "bottom": 20,
+      "right": 20
+    }
+  }
+}

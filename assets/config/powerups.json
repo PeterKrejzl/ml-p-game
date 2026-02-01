@@ -1,0 +1,90 @@
+{
+  "powerUps": {
+    "ammo": {
+      "name": "Extra Ammo",
+      "icon": "+5",
+      "description": "+5 Bullets",
+      "effect": "Adds 5 bullets to player's ammo",
+      "value": 5
+    },
+    "shotgun": {
+      "name": "Shotgun",
+      "icon": "◎",
+      "description": "Shotgun mode for 20s",
+      "effect": "Larger hit radius, can hit multiple targets",
+      "durationMs": 20000,
+      "hitRadius": 50,
+      "crosshairColor": "#f6d84e"
+    },
+    "grenade": {
+      "name": "Grenade",
+      "icon": "💥",
+      "description": "Grenade mode for 15s",
+      "effect": "Auto-fires grenades at random locations every second",
+      "durationMs": 15000,
+      "fireIntervalMs": 1000,
+      "explosionRadius": 100,
+      "crosshairColor": "#ff6b35"
+    },
+    "machinegun": {
+      "name": "Machine Gun",
+      "icon": "⚡",
+      "description": "Auto-fire for 15s",
+      "effect": "Automatic rapid fire at crosshair, no ammo cost",
+      "durationMs": 15000,
+      "fireIntervalMs": 100,
+      "crosshairColor": "#00ff88"
+    },
+    "laser": {
+      "name": "Laser Beam",
+      "icon": "═",
+      "description": "Laser beam for 10s",
+      "effect": "Continuous laser beam damages all targets in horizontal and vertical lines",
+      "durationMs": 10000,
+      "crosshairColor": "#ff0066"
+    },
+    "chain": {
+      "name": "Chain Lightning",
+      "icon": "⚡⚡",
+      "description": "Chain lightning!",
+      "effect": "Hitting a target chains to nearby targets",
+      "durationMs": 10000,
+      "chainRadius": 150,
+      "maxChains": 3,
+      "crosshairColor": "#00ffff"
+    },
+    "nuke": {
+      "name": "Nuke",
+      "icon": "☢",
+      "description": "NUKE!",
+      "effect": "Instantly destroys ALL targets on screen",
+      "isInstant": true,
+      "crosshairColor": "#ff0000"
+    },
+    "shield": {
+      "name": "Shield",
+      "icon": "🛡",
+      "description": "Shield for 15s",
+      "effect": "Missed shots don't consume ammo",
+      "durationMs": 15000,
+      "crosshairColor": "#4488ff"
+    },
+    "timeslow": {
+      "name": "Time Slow",
+      "icon": "⏱",
+      "description": "Time slow for 10s",
+      "effect": "All targets move at 50% speed",
+      "durationMs": 10000,
+      "slowFactor": 0.5,
+      "crosshairColor": "#aa66ff"
+    }
+  },
+  "rendering": {
+    "indicatorBackground": "rgba(246, 216, 78, 0.9)",
+    "indicatorTextColor": "#111114",
+    "indicatorBorder": "#f6d84e",
+    "effectTextFont": "bold 28px Arial",
+    "effectRingExpand": 60,
+    "effectRingLineWidth": 4
+  }
+}

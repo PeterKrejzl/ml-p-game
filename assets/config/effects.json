@@ -1,0 +1,39 @@
+{
+  "shootEffect": {
+    "name": "Muzzle Flash",
+    "baseRadius": 30,
+    "expandAmount": 20,
+    "duration": 0.2,
+    "opacity": 0.5,
+    "defaultColor": "#42C9F2",
+    "shotgunColor": "#f6d84e"
+  },
+  "hitEffect": {
+    "name": "Target Hit Ring",
+    "baseRadius": 30,
+    "expandAmount": 50,
+    "duration": 0.33,
+    "lineWidth": 3
+  },
+  "powerUpEffect": {
+    "name": "Power-Up Collection",
+    "textRiseAmount": 60,
+    "ringBaseRadius": 40,
+    "ringExpandAmount": 60,
+    "ringLineWidth": 4,
+    "duration": 0.5,
+    "textFont": "bold 28px Arial"
+  },
+  "animations": {
+    "targetPulse": {
+      "speed": "2-3 (random)",
+      "amount": 0.1,
+      "powerUpAmount": 0.15
+    },
+    "powerUpIndicatorPulse": {
+      "duration": "0.5s",
+      "scaleMin": 1,
+      "scaleMax": 1.05
+    }
+  }
+}

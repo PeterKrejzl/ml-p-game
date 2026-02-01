@@ -1,0 +1,40 @@
+{
+  "mediaPipe": {
+    "maxNumHands": 1,
+    "modelComplexity": 1,
+    "minDetectionConfidence": 0.7,
+    "minTrackingConfidence": 0.5
+  },
+  "camera": {
+    "width": 640,
+    "height": 480
+  },
+  "gestures": {
+    "pinch": {
+      "description": "Thumb tip touches index finger tip to fire",
+      "landmarks": {
+        "thumbTip": 4,
+        "indexTip": 8
+      },
+      "threshold": 0.06,
+      "releaseThreshold": 0.08,
+      "note": "Hysteresis prevents flickering"
+    }
+  },
+  "tracking": {
+    "fingerLandmark": 8,
+    "fingerName": "Index finger tip",
+    "smoothingFactor": 0.3,
+    "mirrorX": true,
+    "note": "X is mirrored for natural feel"
+  },
+  "preview": {
+    "connectionColor": "#00FF00",
+    "connectionLineWidth": 2,
+    "landmarkColor": "#FF0000",
+    "landmarkRadius": 3,
+    "indexTipHighlightRadius": 8,
+    "indexTipDefaultColor": "#00FFFF",
+    "indexTipPinchingColor": "#FF0000"
+  }
+}

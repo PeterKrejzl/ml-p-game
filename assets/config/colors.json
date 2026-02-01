@@ -1,0 +1,85 @@
+{
+  "brand": {
+    "name": "Emplifi Brand Colors",
+    "colors": {
+      "cyan": {
+        "hex": "#42C9F2",
+        "rgba": "rgba(66, 201, 242, 1)",
+        "usage": "Primary action color, score display, crosshair default"
+      },
+      "indigo": {
+        "hex": "#6666FF",
+        "rgba": "rgba(102, 102, 255, 1)",
+        "usage": "Medium targets, combo display"
+      },
+      "darkIndigo": {
+        "hex": "#000066",
+        "rgba": "rgba(0, 0, 102, 1)",
+        "usage": "Background gradient accent"
+      },
+      "teal": {
+        "hex": "#00a19a",
+        "rgba": "rgba(0, 161, 154, 1)",
+        "usage": "Bonus targets, button gradients"
+      },
+      "violet": {
+        "hex": "#7c2df0",
+        "rgba": "rgba(124, 45, 240, 1)",
+        "usage": "Hard targets, shooting state, game over title"
+      },
+      "yellow": {
+        "hex": "#f6d84e",
+        "rgba": "rgba(246, 216, 78, 1)",
+        "usage": "Power-up targets, shotgun mode"
+      },
+      "dark": {
+        "hex": "#111114",
+        "rgba": "rgba(17, 17, 20, 1)",
+        "usage": "Main background, UI panel backgrounds"
+      },
+      "gray100": {
+        "hex": "#37373e",
+        "rgba": "rgba(55, 55, 62, 1)",
+        "usage": "Secondary backgrounds"
+      },
+      "gray90": {
+        "hex": "#505057",
+        "rgba": "rgba(80, 80, 87, 1)",
+        "usage": "Disabled states"
+      },
+      "light": {
+        "hex": "#f9f9fa",
+        "rgba": "rgba(249, 249, 250, 1)",
+        "usage": "Primary text on dark backgrounds"
+      },
+      "white": {
+        "hex": "#ffffff",
+        "rgba": "rgba(255, 255, 255, 1)",
+        "usage": "Text, icons"
+      }
+    }
+  },
+  "ui": {
+    "background": {
+      "gradient": "linear-gradient(135deg, #111114 0%, #000066 50%, #111114 100%)",
+      "gridColor": "rgba(66, 201, 242, 0.05)",
+      "gridSize": 50
+    },
+    "panels": {
+      "background": "rgba(17, 17, 20, 0.8)",
+      "border": "rgba(66, 201, 242, 0.3)",
+      "borderRadius": 10
+    },
+    "buttons": {
+      "primary": {
+        "gradient": "linear-gradient(135deg, #42C9F2, #00a19a)",
+        "shadow": "0 5px 20px rgba(66, 201, 242, 0.4)",
+        "hoverShadow": "0 8px 30px rgba(66, 201, 242, 0.6)"
+      },
+      "secondary": {
+        "gradient": "linear-gradient(135deg, #6666FF, #7c2df0)",
+        "shadow": "0 5px 20px rgba(102, 102, 255, 0.4)"
+      }
+    }
+  }
+}

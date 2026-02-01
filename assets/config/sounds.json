@@ -1,0 +1,62 @@
+{
+  "sounds": {
+    "fire": {
+      "name": "Laser Fire",
+      "type": "synthesized",
+      "description": "Quick laser/zap sound",
+      "parameters": {
+        "oscillator1": {
+          "type": "sawtooth",
+          "startFrequency": 800,
+          "endFrequency": 200,
+          "duration": 0.15
+        },
+        "oscillator2": {
+          "type": "square",
+          "startFrequency": 600,
+          "endFrequency": 100,
+          "duration": 0.1,
+          "volumeMultiplier": 0.3
+        }
+      }
+    },
+    "hit": {
+      "name": "Target Hit",
+      "type": "synthesized",
+      "description": "Explosion/impact sound",
+      "parameters": {
+        "noise": {
+          "duration": 0.2,
+          "filterType": "lowpass",
+          "startFrequency": 1000,
+          "endFrequency": 200,
+          "volumeMultiplier": 0.5
+        },
+        "thump": {
+          "type": "sine",
+          "startFrequency": 150,
+          "endFrequency": 50,
+          "duration": 0.1,
+          "volumeMultiplier": 0.4
+        }
+      }
+    },
+    "powerUp": {
+      "name": "Power-Up Collection",
+      "type": "synthesized",
+      "description": "Rising arpeggio effect",
+      "parameters": {
+        "notes": [400, 500, 600, 800],
+        "noteDelay": 0.05,
+        "noteDuration": 0.15,
+        "oscillatorType": "sine",
+        "volumeMultiplier": 0.3
+      }
+    }
+  },
+  "settings": {
+    "defaultVolume": 0.3,
+    "minVolume": 0,
+    "maxVolume": 1
+  }
+}
