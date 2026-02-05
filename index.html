@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Finger Shooter Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -29,11 +32,27 @@
                 <img src="assets/emplifi-logo.svg" alt="Emplifi" style="filter: brightness(0) invert(1); height: 30px;">
             </div>
             <div id="stats-display">
-                <div id="score-display">
-                    <span>Score: </span><span id="score">0</span>
+                <!-- Single player stats -->
+                <div id="sp-stats">
+                    <div id="score-display">
+                        <span>Score: </span><span id="score">0</span>
+                    </div>
+                    <div id="ammo-display">
+                        <span>Ammo: </span><span id="ammo">50</span>
+                    </div>
                 </div>
-                <div id="ammo-display">
-                    <span>Ammo: </span><span id="ammo">50</span>
+                <!-- Multiplayer stats -->
+                <div id="mp-stats" class="hidden">
+                    <div class="mp-stat p1-stat">
+                        <span class="mp-stat-name" id="p1-stat-name">P1</span>
+                        <span class="mp-stat-score" id="p1-score">0</span>
+                        <span class="mp-stat-ammo" id="p1-ammo">50</span>
+                    </div>
+                    <div class="mp-stat p2-stat">
+                        <span class="mp-stat-name" id="p2-stat-name">P2</span>
+                        <span class="mp-stat-score" id="p2-score">0</span>
+                        <span class="mp-stat-ammo" id="p2-ammo">50</span>
+                    </div>
                 </div>
                 <div id="powerup-indicator" class="hidden"></div>
             </div>
@@ -41,23 +60,65 @@
         
         <!-- Start Screen -->
         <div id="start-screen">
+            <div class="corner-bracket corner-top-left"></div>
+            <div class="corner-bracket corner-top-right"></div>
+            <div class="corner-bracket corner-bottom-left"></div>
+            <div class="corner-bracket corner-bottom-right"></div>
             <img src="assets/emplifi-logo.svg" alt="Emplifi" class="logo" style="filter: brightness(0) invert(1);">
             <h1>Finger Shooter</h1>
             <p>Point with your index finger to aim</p>
             <p>Touch thumb + index finger together to fire!</p>
+            
+            <div id="mode-selector">
+                <button id="mode-1p" class="mode-btn active">1 PLAYER</button>
+                <button id="mode-2p" class="mode-btn">2 PLAYERS</button>
+            </div>
+            
+            <div id="multiplayer-names" class="hidden">
+                <div class="mp-name-row">
+                    <span class="mp-label p1-color">P1:</span>
+                    <input type="text" id="p1-name" class="mp-name-input" placeholder="Player 1" maxlength="10">
+                </div>
+                <div class="mp-name-row">
+                    <span class="mp-label p2-color">P2:</span>
+                    <input type="text" id="p2-name" class="mp-name-input" placeholder="Player 2" maxlength="10">
+                </div>
+            </div>
+            
             <button id="start-button">Start Game</button>
             <p id="loading-status">Loading hand tracking...</p>
-            <a href="config.html" class="config-link">⚙️ Settings & Leaderboard</a>
+            <div id="audio-controls">
+                <button id="sound-toggle" class="audio-btn" title="Toggle Sound Effects">SFX: ON</button>
+                <button id="music-toggle" class="audio-btn" title="Toggle Music">MUSIC: ON</button>
+            </div>
+            <a href="config.html" class="config-link" id="config-link">Settings & Leaderboard</a>
         </div>
         
         <!-- Game Over Screen -->
         <div id="game-over-screen" class="hidden">
             <h1>Out of Ammo!</h1>
-            <p>Final Score: <span id="final-score">0</span></p>
             
-            <div id="name-input-section">
-                <input type="text" id="player-name" placeholder="Enter your name" maxlength="15">
-                <button id="save-score-button">Save Score</button>
+            <!-- Single player score -->
+            <div id="sp-final">
+                <p>Final Score: <span id="final-score">0</span></p>
+                <div id="name-input-section">
+                    <input type="text" id="player-name" placeholder="Enter your name" maxlength="15">
+                    <button id="save-score-button">Save Score</button>
+                </div>
+            </div>
+            
+            <!-- Multiplayer scores -->
+            <div id="mp-final" class="hidden">
+                <div class="mp-final-scores">
+                    <div class="mp-final-player p1-color">
+                        <span id="mp-p1-name">P1</span>: <span id="mp-p1-score">0</span> pts
+                    </div>
+                    <div class="mp-final-player p2-color">
+                        <span id="mp-p2-name">P2</span>: <span id="mp-p2-score">0</span> pts
+                    </div>
+                </div>
+                <p class="mp-team-score">Team Score: <span id="mp-team-score">0</span></p>
+                <p id="mp-score-saved" class="hidden" style="color: #00ff00; font-size: 14px;">Score saved!</p>
             </div>
             
             <div id="leaderboard">

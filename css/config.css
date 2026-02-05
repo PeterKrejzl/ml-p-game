@@ -422,6 +422,62 @@ footer {
     margin-top: 30px;
 }
 
+/* Music style selector */
+.music-style-selector {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.music-style-btn {
+    flex: 1;
+    min-width: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px;
+    background: rgba(17, 17, 20, 0.5);
+    border: 2px solid var(--emplifi-gray-100);
+    border-radius: 10px;
+    color: #b5b5b7;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.music-style-btn:hover {
+    border-color: var(--emplifi-cyan);
+    color: var(--emplifi-cyan);
+    background: rgba(66, 201, 242, 0.1);
+}
+
+.music-style-btn.active {
+    border-color: var(--emplifi-cyan);
+    background: rgba(66, 201, 242, 0.15);
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(66, 201, 242, 0.3);
+}
+
+.style-icon {
+    font-size: 32px;
+}
+
+.style-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: inherit;
+}
+
+.style-desc {
+    font-size: 12px;
+    color: var(--emplifi-gray-90);
+    text-align: center;
+}
+
+.music-style-btn.active .style-desc {
+    color: #b5b5b7;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
     header {

@@ -1,0 +1,21 @@
+{
+  "name": "shoot-game",
+  "version": "1.0.0",
+  "description": "A browser-based shooting game that uses your webcam to track your finger for aiming. Point with your index finger to aim at targets, and pinch (bring thumb and index finger together) to shoot!",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "config": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

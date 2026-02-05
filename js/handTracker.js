@@ -1,5 +1,6 @@
 /**
  * Hand Tracker - MediaPipe integration for finger tracking and gesture detection
+ * Supports 1 or 2 hands for single/multiplayer modes
  */
 
 class HandTracker {
@@ -9,51 +10,47 @@ class HandTracker {
         this.isReady = false;
         this.onReady = null;
         this.onResults = null;
-        
-        // Hand tracking state
-        this.fingerPosition = { x: 0, y: 0 };
-        this.isPinching = false;
-        this.wasPinching = false;
-        this.pinchTriggered = false;
-        this.handDetected = false;
+        this.maxHands = 1;
         
         // Pinch detection settings
-        this.pinchThreshold = 0.06; // Distance threshold for pinch detection
-        this.pinchReleaseThreshold = 0.08; // Hysteresis for release
+        this.pinchThreshold = 0.06;
+        this.pinchReleaseThreshold = 0.08;
         
         // Smoothing
         this.smoothingFactor = 0.3;
-        this.lastFingerPosition = { x: 0, y: 0 };
+        
+        // Per-hand state array (supports up to 2 hands)
+        this.handStates = [
+            this._createHandState(),
+            this._createHandState()
+        ];
+        
+        // Legacy single-hand compat
+        this.handDetected = false;
     }
 
     /**
-     * Check if getUserMedia is available
+     * Create a default hand state object
      */
-    static isGetUserMediaAvailable() {
-        return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+    _createHandState() {
+        return {
+            fingerPosition: { x: 0.5, y: 0.5 },
+            lastFingerPosition: { x: 0.5, y: 0.5 },
+            isPinching: false,
+            wasPinching: false,
+            pinchTriggered: false,
+            handDetected: false
+        };
     }
 
     /**
      * Initialize MediaPipe Hands
+     * @param {HTMLVideoElement} videoElement
+     * @param {number} maxHands - 1 for single player, 2 for multiplayer
      */
-    async initialize(videoElement) {
-        // #region agent log
-        fetch('http://127.0.0.1:7245/ingest/3346a79b-3fc6-4c83-87b7-4667662e2177',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'handTracker.js:35',message:'initialize entry',data:{hasVideoElement:!!videoElement,protocol:window.location.protocol,isSecureContext:window.isSecureContext,hasGetUserMedia:HandTracker.isGetUserMediaAvailable()},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'B'})}).catch(()=>{});
-        // #endregion
-        
-        // Check if getUserMedia is available before initializing Camera
-        if (!HandTracker.isGetUserMediaAvailable()) {
-            // #region agent log
-            fetch('http://127.0.0.1:7245/ingest/3346a79b-3fc6-4c83-87b7-4667662e2177',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'handTracker.js:40',message:'getUserMedia not available, skipping Camera',data:{protocol:window.location.protocol,isSecureContext:window.isSecureContext},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'B'})}).catch(()=>{});
-            // #endregion
-            // getUserMedia not available (likely HTTP instead of HTTPS)
-            // Skip camera initialization - game will use mouse/keyboard controls
-            this.camera = null;
-            this.isReady = false;
-            throw new Error('getUserMedia not available. Camera access requires HTTPS or localhost. Game will use mouse/keyboard controls instead.');
-        }
-        
+    async initialize(videoElement, maxHands = 1) {
         this.videoElement = videoElement;
+        this.maxHands = maxHands;
         
         // Create MediaPipe Hands instance
         this.hands = new Hands({
@@ -64,7 +61,7 @@ class HandTracker {
 
         // Configure hand tracking
         this.hands.setOptions({
-            maxNumHands: 1,
+            maxNumHands: this.maxHands,
             modelComplexity: 1,
             minDetectionConfidence: 0.7,
             minTrackingConfidence: 0.5
@@ -73,54 +70,39 @@ class HandTracker {
         // Set up results callback
         this.hands.onResults((results) => this.processResults(results));
 
-        // #region agent log
-        fetch('http://127.0.0.1:7245/ingest/3346a79b-3fc6-4c83-87b7-4667662e2177',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'handTracker.js:65',message:'before Camera instantiation',data:{hasMediaDevices:!!navigator.mediaDevices,getUserMediaExists:!!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'A'})}).catch(()=>{});
-        // #endregion
         // Initialize camera
-        try {
-            // #region agent log
-            fetch('http://127.0.0.1:7245/ingest/3346a79b-3fc6-4c83-87b7-4667662e2177',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'handTracker.js:68',message:'Camera new attempt',data:{},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'C'})}).catch(()=>{});
-            // #endregion
-            this.camera = new Camera(videoElement, {
-                onFrame: async () => {
-                    await this.hands.send({ image: videoElement });
-                },
-                width: 640,
-                height: 480
-            });
-            // #region agent log
-            fetch('http://127.0.0.1:7245/ingest/3346a79b-3fc6-4c83-87b7-4667662e2177',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'handTracker.js:76',message:'Camera instantiated successfully',data:{hasCamera:!!this.camera},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'C'})}).catch(()=>{});
-            // #endregion
-        } catch (error) {
-            // #region agent log
-            fetch('http://127.0.0.1:7245/ingest/3346a79b-3fc6-4c83-87b7-4667662e2177',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'handTracker.js:79',message:'Camera instantiation error',data:{errorMessage:error.message,errorName:error.name,errorStack:error.stack},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'C'})}).catch(()=>{});
-            // #endregion
-            throw error;
-        }
+        this.camera = new Camera(videoElement, {
+            onFrame: async () => {
+                await this.hands.send({ image: videoElement });
+            },
+            width: 640,
+            height: 480
+        });
 
-        // #region agent log
-        fetch('http://127.0.0.1:7245/ingest/3346a79b-3fc6-4c83-87b7-4667662e2177',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'handTracker.js:84',message:'before camera.start()',data:{},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'C'})}).catch(()=>{});
-        // #endregion
         // Start camera
-        try {
-            await this.camera.start();
-            // #region agent log
-            fetch('http://127.0.0.1:7245/ingest/3346a79b-3fc6-4c83-87b7-4667662e2177',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'handTracker.js:88',message:'camera.start() succeeded',data:{},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'C'})}).catch(()=>{});
-            // #endregion
-        } catch (error) {
-            // #region agent log
-            fetch('http://127.0.0.1:7245/ingest/3346a79b-3fc6-4c83-87b7-4667662e2177',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'handTracker.js:91',message:'camera.start() error',data:{errorMessage:error.message,errorName:error.name,errorStack:error.stack},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'C'})}).catch(()=>{});
-            // #endregion
-            throw error;
-        }
+        await this.camera.start();
         
         this.isReady = true;
         if (this.onReady) {
             this.onReady();
         }
-        // #region agent log
-        fetch('http://127.0.0.1:7245/ingest/3346a79b-3fc6-4c83-87b7-4667662e2177',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'handTracker.js:99',message:'initialize complete',data:{isReady:this.isReady},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'A'})}).catch(()=>{});
-        // #endregion
+    }
+
+    /**
+     * Reconfigure for a different number of hands (without re-initializing camera)
+     */
+    async setMaxHands(maxHands) {
+        this.maxHands = maxHands;
+        if (this.hands) {
+            this.hands.setOptions({
+                maxNumHands: this.maxHands,
+                modelComplexity: 1,
+                minDetectionConfidence: 0.7,
+                minTrackingConfidence: 0.5
+            });
+        }
+        // Reset hand states
+        this.handStates = [this._createHandState(), this._createHandState()];
     }
 
     /**
@@ -130,111 +112,186 @@ class HandTracker {
         // Store raw results for camera preview
         this.lastResults = results;
         
-        if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
-            const landmarks = results.multiHandLandmarks[0];
-            
-            // Get index finger tip (landmark 8)
-            const indexTip = landmarks[8];
-            
-            // Get thumb tip (landmark 4)
-            const thumbTip = landmarks[4];
-            
-            // Calculate raw position (mirrored for natural feel)
-            const rawX = 1 - indexTip.x;
-            const rawY = indexTip.y;
-            
-            // Apply smoothing
-            this.fingerPosition.x = Utils.lerp(
-                this.lastFingerPosition.x,
-                rawX,
-                this.smoothingFactor
-            );
-            this.fingerPosition.y = Utils.lerp(
-                this.lastFingerPosition.y,
-                rawY,
-                this.smoothingFactor
-            );
-            
-            // Store for next frame
-            this.lastFingerPosition.x = this.fingerPosition.x;
-            this.lastFingerPosition.y = this.fingerPosition.y;
-            
-            // Detect pinch gesture
-            const pinchDistance = Utils.distance(
-                thumbTip.x, thumbTip.y,
-                indexTip.x, indexTip.y
-            );
-            
-            // Use hysteresis to prevent flickering
-            this.wasPinching = this.isPinching;
-            
-            if (this.isPinching) {
-                // Currently pinching - need larger distance to release
-                this.isPinching = pinchDistance < this.pinchReleaseThreshold;
-            } else {
-                // Not pinching - need smaller distance to trigger
-                this.isPinching = pinchDistance < this.pinchThreshold;
+        const detectedHands = results.multiHandLandmarks || [];
+        const numHands = detectedHands.length;
+        
+        if (numHands === 0) {
+            // No hands detected
+            for (let i = 0; i < 2; i++) {
+                this.handStates[i].handDetected = false;
+                this.handStates[i].isPinching = false;
+                this.handStates[i].pinchTriggered = false;
+            }
+            this.handDetected = false;
+        } else {
+            // Build array of hand data with raw X for sorting
+            const handData = [];
+            for (let i = 0; i < numHands; i++) {
+                const landmarks = detectedHands[i];
+                const indexTip = landmarks[8];
+                const thumbTip = landmarks[4];
+                
+                handData.push({
+                    landmarks,
+                    indexTip,
+                    thumbTip,
+                    rawX: indexTip.x  // Raw (unmirrored) X for sorting
+                });
             }
             
-            // Detect pinch trigger (transition from not pinching to pinching)
-            this.pinchTriggered = this.isPinching && !this.wasPinching;
+            // Sort by raw X position: lowest rawX = leftmost in camera = rightmost on screen (mirrored)
+            // After mirroring: leftmost on screen has highest rawX, rightmost has lowest rawX
+            // We want P1 = left on screen = highest rawX, P2 = right on screen = lowest rawX
+            if (numHands >= 2) {
+                handData.sort((a, b) => b.rawX - a.rawX); // Descending: P1 (left on screen) first
+            }
             
-            this.handDetected = true;
-        } else {
-            this.handDetected = false;
-            this.isPinching = false;
-            this.pinchTriggered = false;
+            // Process each detected hand
+            for (let i = 0; i < Math.min(numHands, 2); i++) {
+                const hd = handData[i];
+                const state = this.handStates[i];
+                
+                // Calculate mirrored position
+                const rawX = 1 - hd.indexTip.x;
+                const rawY = hd.indexTip.y;
+                
+                // Apply smoothing
+                state.fingerPosition.x = Utils.lerp(
+                    state.lastFingerPosition.x,
+                    rawX,
+                    this.smoothingFactor
+                );
+                state.fingerPosition.y = Utils.lerp(
+                    state.lastFingerPosition.y,
+                    rawY,
+                    this.smoothingFactor
+                );
+                
+                state.lastFingerPosition.x = state.fingerPosition.x;
+                state.lastFingerPosition.y = state.fingerPosition.y;
+                
+                // Detect pinch gesture
+                const pinchDistance = Utils.distance(
+                    hd.thumbTip.x, hd.thumbTip.y,
+                    hd.indexTip.x, hd.indexTip.y
+                );
+                
+                state.wasPinching = state.isPinching;
+                
+                if (state.isPinching) {
+                    state.isPinching = pinchDistance < this.pinchReleaseThreshold;
+                } else {
+                    state.isPinching = pinchDistance < this.pinchThreshold;
+                }
+                
+                state.pinchTriggered = state.isPinching && !state.wasPinching;
+                state.handDetected = true;
+            }
+            
+            // Mark undetected hands
+            for (let i = numHands; i < 2; i++) {
+                this.handStates[i].handDetected = false;
+                this.handStates[i].isPinching = false;
+                this.handStates[i].pinchTriggered = false;
+            }
+            
+            // Legacy compat
+            this.handDetected = this.handStates[0].handDetected;
         }
+        
+        // Legacy single-hand state (maps to player 0)
+        this.fingerPosition = this.handStates[0].fingerPosition;
+        this.isPinching = this.handStates[0].isPinching;
+        this.pinchTriggered = this.handStates[0].pinchTriggered;
         
         // Call external results handler
         if (this.onResults) {
             this.onResults({
-                fingerPosition: this.fingerPosition,
-                isPinching: this.isPinching,
-                pinchTriggered: this.pinchTriggered,
-                handDetected: this.handDetected,
+                fingerPosition: this.handStates[0].fingerPosition,
+                isPinching: this.handStates[0].isPinching,
+                pinchTriggered: this.handStates[0].pinchTriggered,
+                handDetected: this.handStates[0].handDetected,
+                handStates: this.handStates,
                 rawResults: results
             });
         }
     }
 
+    // ==================== PER-PLAYER API ====================
+
     /**
-     * Get current finger position in normalized coordinates (0-1)
+     * Get number of currently detected hands
      */
-    getFingerPosition() {
-        return { ...this.fingerPosition };
+    getHandCount() {
+        let count = 0;
+        for (let i = 0; i < 2; i++) {
+            if (this.handStates[i].handDetected) count++;
+        }
+        return count;
     }
 
     /**
-     * Get finger position in canvas coordinates
+     * Get finger position for a specific player (0 or 1)
      */
-    getFingerPositionCanvas(canvasWidth, canvasHeight) {
+    getPlayerPosition(playerIndex) {
+        return { ...this.handStates[playerIndex].fingerPosition };
+    }
+
+    /**
+     * Get finger position in canvas coordinates for a specific player
+     */
+    getPlayerPositionCanvas(playerIndex, canvasWidth, canvasHeight) {
+        const pos = this.handStates[playerIndex].fingerPosition;
         return {
-            x: this.fingerPosition.x * canvasWidth,
-            y: this.fingerPosition.y * canvasHeight
+            x: pos.x * canvasWidth,
+            y: pos.y * canvasHeight
         };
     }
 
     /**
-     * Check if pinch gesture was just triggered
+     * Check if a specific player's pinch was just triggered
      */
+    didPlayerPinch(playerIndex) {
+        return this.handStates[playerIndex].pinchTriggered;
+    }
+
+    /**
+     * Check if a specific player is currently pinching
+     */
+    isPlayerPinching(playerIndex) {
+        return this.handStates[playerIndex].isPinching;
+    }
+
+    /**
+     * Check if a specific player's hand is detected
+     */
+    isPlayerHandDetected(playerIndex) {
+        return this.handStates[playerIndex].handDetected;
+    }
+
+    // ==================== LEGACY SINGLE-HAND API ====================
+
+    getFingerPosition() {
+        return { ...this.handStates[0].fingerPosition };
+    }
+
+    getFingerPositionCanvas(canvasWidth, canvasHeight) {
+        return this.getPlayerPositionCanvas(0, canvasWidth, canvasHeight);
+    }
+
     didPinch() {
-        return this.pinchTriggered;
+        return this.handStates[0].pinchTriggered;
     }
 
-    /**
-     * Check if currently pinching
-     */
     isPinchingNow() {
-        return this.isPinching;
+        return this.handStates[0].isPinching;
     }
 
-    /**
-     * Check if hand is detected
-     */
     isHandDetected() {
-        return this.handDetected;
+        return this.handStates[0].handDetected;
     }
+
+    // ==================== DRAWING ====================
 
     /**
      * Draw hand landmarks on a canvas (for preview)
@@ -245,7 +302,6 @@ class HandTracker {
         
         if (!results || !this.videoElement) return;
         
-        // Clear canvas
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         
         // Draw video frame (mirrored)
@@ -256,33 +312,42 @@ class HandTracker {
         
         // Draw hand landmarks
         if (results.multiHandLandmarks) {
-            for (const landmarks of results.multiHandLandmarks) {
-                // Draw connections
-                drawConnectors(ctx, landmarks, HAND_CONNECTIONS, {
-                    color: '#00FF00',
+            const playerColors = ['#00ffff', '#ff00ff']; // P1 cyan, P2 magenta
+            
+            // Sort hands same way as processResults for consistent coloring
+            const handData = results.multiHandLandmarks.map(lm => ({
+                landmarks: lm,
+                rawX: lm[8].x
+            }));
+            if (handData.length >= 2) {
+                handData.sort((a, b) => b.rawX - a.rawX);
+            }
+            
+            handData.forEach((hd, idx) => {
+                const color = playerColors[idx] || '#00ff00';
+                
+                drawConnectors(ctx, hd.landmarks, HAND_CONNECTIONS, {
+                    color: color,
                     lineWidth: 2
                 });
                 
-                // Draw landmarks
-                drawLandmarks(ctx, landmarks, {
-                    color: '#FF0000',
+                drawLandmarks(ctx, hd.landmarks, {
+                    color: '#ffffff',
                     lineWidth: 1,
-                    radius: 3
+                    radius: 2
                 });
                 
                 // Highlight index finger tip
-                const indexTip = landmarks[8];
+                const indexTip = hd.landmarks[8];
                 ctx.beginPath();
                 ctx.arc(
                     (1 - indexTip.x) * canvas.width,
                     indexTip.y * canvas.height,
-                    8,
-                    0,
-                    Math.PI * 2
+                    8, 0, Math.PI * 2
                 );
-                ctx.fillStyle = this.isPinching ? '#FF0000' : '#00FFFF';
+                ctx.fillStyle = this.handStates[idx]?.isPinching ? '#FF0000' : color;
                 ctx.fill();
-            }
+            });
         }
     }
 

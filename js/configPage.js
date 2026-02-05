@@ -3,12 +3,13 @@
  * Handles UI interactions for the configuration page
  */
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     // Initialize
-    loadLeaderboard();
+    await loadLeaderboard();
     loadGameSettings();
     loadTargetSettings('easy');
     loadPowerupSettings('ammo');
+    loadMusicSettings();
     setupEventListeners();
 });
 
@@ -28,8 +29,8 @@ function showToast(message, type = 'info') {
 
 // ==================== LEADERBOARD ====================
 
-function loadLeaderboard() {
-    const entries = configManager.getLeaderboard();
+async function loadLeaderboard() {
+    const entries = await configManager.getLeaderboard();
     const list = document.getElementById('leaderboard-list');
     
     list.innerHTML = '';
@@ -56,11 +57,11 @@ function loadLeaderboard() {
     
     // Add delete handlers
     list.querySelectorAll('.delete-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
+        btn.addEventListener('click', async (e) => {
             const index = parseInt(e.target.dataset.index);
             if (confirm('Delete this score?')) {
-                configManager.removeScore(index);
-                loadLeaderboard();
+                await configManager.removeScore(index);
+                await loadLeaderboard();
                 showToast('Score deleted', 'success');
             }
         });
@@ -352,8 +353,8 @@ function savePowerupSettings(powerupType) {
 
 function setupEventListeners() {
     // Leaderboard buttons
-    document.getElementById('export-btn').addEventListener('click', () => {
-        configManager.exportLeaderboard();
+    document.getElementById('export-btn').addEventListener('click', async () => {
+        await configManager.exportLeaderboard();
         showToast('Leaderboard exported!', 'success');
     });
     
@@ -362,7 +363,7 @@ function setupEventListeners() {
         if (file) {
             try {
                 await configManager.importLeaderboard(file);
-                loadLeaderboard();
+                await loadLeaderboard();
                 showToast('Leaderboard imported!', 'success');
             } catch (err) {
                 showToast('Import failed: ' + err.message, 'error');
@@ -371,16 +372,16 @@ function setupEventListeners() {
         }
     });
     
-    document.getElementById('clear-btn').addEventListener('click', () => {
+    document.getElementById('clear-btn').addEventListener('click', async () => {
         if (confirm('Are you sure you want to clear all scores? This cannot be undone.')) {
-            configManager.clearLeaderboard();
-            loadLeaderboard();
+            await configManager.clearLeaderboard();
+            await loadLeaderboard();
             showToast('Leaderboard cleared', 'success');
         }
     });
     
     // Add score manually
-    document.getElementById('add-score-btn').addEventListener('click', () => {
+    document.getElementById('add-score-btn').addEventListener('click', async () => {
         const name = document.getElementById('manual-name').value.trim();
         const score = parseInt(document.getElementById('manual-score').value);
         
@@ -394,8 +395,8 @@ function setupEventListeners() {
             return;
         }
         
-        configManager.addScore(name, score);
-        loadLeaderboard();
+        await configManager.addScore(name, score);
+        await loadLeaderboard();
         
         // Clear inputs
         document.getElementById('manual-name').value = '';
@@ -486,6 +487,52 @@ function setupEventListeners() {
                 showToast('Import failed: ' + err.message, 'error');
             }
             e.target.value = '';
+        }
+    });
+    
+    // Music style buttons
+    document.querySelectorAll('.music-style-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Update UI
+            document.querySelectorAll('.music-style-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            // Save style
+            const style = btn.dataset.style;
+            soundManager.setMusicStyle(style);
+            showToast(`Music style: ${style.charAt(0).toUpperCase() + style.slice(1)}`, 'info');
+        });
+    });
+    
+    // Preview music button
+    document.getElementById('preview-music-btn').addEventListener('click', () => {
+        soundManager.init();
+        soundManager.bgMusicEnabled = true;
+        soundManager.stopBgMusic();
+        setTimeout(() => {
+            soundManager.startBgMusic();
+            showToast('Playing preview...', 'info');
+        }, 600);
+    });
+    
+    // Stop preview button
+    document.getElementById('stop-preview-btn').addEventListener('click', () => {
+        soundManager.stopBgMusic();
+        showToast('Preview stopped', 'info');
+    });
+}
+
+// ==================== MUSIC SETTINGS ====================
+
+function loadMusicSettings() {
+    // Load current music style from localStorage
+    const currentStyle = soundManager.musicStyle || 'arcade';
+    
+    // Update button states
+    document.querySelectorAll('.music-style-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.style === currentStyle) {
+            btn.classList.add('active');
         }
     });
 }

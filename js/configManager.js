@@ -265,12 +265,17 @@ class ConfigManager {
     // ==================== LEADERBOARD METHODS ====================
 
     /**
-     * Get leaderboard entries
+     * Get leaderboard entries from server
      */
-    getLeaderboard() {
+    async getLeaderboard() {
         try {
-            const data = localStorage.getItem(this.leaderboardKey);
-            return data ? JSON.parse(data) : [];
+            const response = await fetch('/api/scores');
+            if (response.ok) {
+                return await response.json();
+            } else {
+                console.error('Failed to get leaderboard:', response.status);
+                return [];
+            }
         } catch (e) {
             console.error('Error reading leaderboard:', e);
             return [];
@@ -278,62 +283,91 @@ class ConfigManager {
     }
 
     /**
-     * Save leaderboard entries
+     * Save leaderboard entries (not needed - server manages persistence)
+     * Kept for compatibility but does nothing
      */
     saveLeaderboard(entries) {
-        try {
-            localStorage.setItem(this.leaderboardKey, JSON.stringify(entries));
-            return true;
-        } catch (e) {
-            console.error('Error saving leaderboard:', e);
-            return false;
-        }
+        // Server manages persistence, this method is no longer needed
+        return true;
     }
 
     /**
      * Add a score to leaderboard
      */
-    addScore(name, score) {
-        const entries = this.getLeaderboard();
-        
-        entries.push({
-            name: name.trim() || 'Anonymous',
-            score: parseInt(score),
-            date: new Date().toISOString()
-        });
-        
-        // Sort by score and keep top 5
-        entries.sort((a, b) => b.score - a.score);
-        const topEntries = entries.slice(0, 5);
-        
-        this.saveLeaderboard(topEntries);
-        return topEntries;
+    async addScore(name, score) {
+        try {
+            const response = await fetch('/api/scores', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: name.trim() || 'Anonymous',
+                    score: parseInt(score)
+                })
+            });
+            
+            if (response.ok) {
+                const result = await response.json();
+                return result.scores || [];
+            } else {
+                console.error('Failed to add score:', response.status);
+                return [];
+            }
+        } catch (e) {
+            console.error('Error adding score:', e);
+            return [];
+        }
     }
 
     /**
      * Remove a score from leaderboard by index
      */
-    removeScore(index) {
-        const entries = this.getLeaderboard();
-        if (index >= 0 && index < entries.length) {
-            entries.splice(index, 1);
-            this.saveLeaderboard(entries);
+    async removeScore(index) {
+        try {
+            const response = await fetch(`/api/scores/${index}`, {
+                method: 'DELETE'
+            });
+            
+            if (response.ok) {
+                const result = await response.json();
+                return result.scores || [];
+            } else {
+                console.error('Failed to remove score:', response.status);
+                return await this.getLeaderboard();
+            }
+        } catch (e) {
+            console.error('Error removing score:', e);
+            return await this.getLeaderboard();
         }
-        return entries;
     }
 
     /**
      * Clear all leaderboard entries
      */
-    clearLeaderboard() {
-        localStorage.removeItem(this.leaderboardKey);
+    async clearLeaderboard() {
+        try {
+            const response = await fetch('/api/scores', {
+                method: 'DELETE'
+            });
+            
+            if (response.ok) {
+                return true;
+            } else {
+                console.error('Failed to clear leaderboard:', response.status);
+                return false;
+            }
+        } catch (e) {
+            console.error('Error clearing leaderboard:', e);
+            return false;
+        }
     }
 
     /**
      * Export leaderboard to JSON file
      */
-    exportLeaderboard() {
-        const entries = this.getLeaderboard();
+    async exportLeaderboard() {
+        const entries = await this.getLeaderboard();
         const data = {
             gameName: 'Finger Shooter',
             exportDate: new Date().toISOString(),
@@ -357,28 +391,33 @@ class ConfigManager {
      * Import leaderboard from JSON file
      */
     async importLeaderboard(file) {
-        return new Promise((resolve, reject) => {
+        return new Promise(async (resolve, reject) => {
             const reader = new FileReader();
             
-            reader.onload = (e) => {
+            reader.onload = async (e) => {
                 try {
                     const data = JSON.parse(e.target.result);
                     if (data.scores && Array.isArray(data.scores)) {
-                        // Merge with existing entries
-                        const currentEntries = this.getLeaderboard();
-                        const allEntries = [...currentEntries, ...data.scores];
+                        // Post each score to the server
+                        for (const scoreEntry of data.scores) {
+                            try {
+                                await fetch('/api/scores', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json'
+                                    },
+                                    body: JSON.stringify({
+                                        name: scoreEntry.name,
+                                        score: scoreEntry.score
+                                    })
+                                });
+                            } catch (err) {
+                                console.error('Error importing score:', err);
+                            }
+                        }
                         
-                        // Remove duplicates and sort
-                        const unique = allEntries.filter((entry, index, self) =>
-                            index === self.findIndex(e => 
-                                e.name === entry.name && e.score === entry.score
-                            )
-                        );
-                        
-                        unique.sort((a, b) => b.score - a.score);
-                        const topEntries = unique.slice(0, 5);
-                        
-                        this.saveLeaderboard(topEntries);
+                        // Get updated leaderboard
+                        const topEntries = await this.getLeaderboard();
                         resolve(topEntries);
                     } else {
                         reject(new Error('Invalid leaderboard format'));

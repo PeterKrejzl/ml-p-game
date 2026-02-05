@@ -116,6 +116,39 @@
                 </div>
             </section>
 
+            <!-- Music Settings Section -->
+            <section id="music-section" class="config-section">
+                <h2>🎵 Music Settings</h2>
+                
+                <div class="settings-grid">
+                    <div class="setting-item" style="grid-column: 1 / -1;">
+                        <label>Music Style</label>
+                        <div class="music-style-selector">
+                            <button class="music-style-btn active" data-style="arcade">
+                                <span class="style-icon">🕹</span>
+                                <span class="style-name">Arcade</span>
+                                <span class="style-desc">Classic 8-bit bouncy chiptune</span>
+                            </button>
+                            <button class="music-style-btn" data-style="space">
+                                <span class="style-icon">🚀</span>
+                                <span class="style-name">Space</span>
+                                <span class="style-desc">Slow ethereal ambient tones</span>
+                            </button>
+                            <button class="music-style-btn" data-style="synthwave">
+                                <span class="style-icon">🌆</span>
+                                <span class="style-name">Synthwave</span>
+                                <span class="style-desc">Driving retro-futuristic beat</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group" style="margin-top: 15px;">
+                    <button id="preview-music-btn" class="btn btn-primary">Preview Music</button>
+                    <button id="stop-preview-btn" class="btn btn-secondary">Stop</button>
+                </div>
+            </section>
+
             <!-- Actions -->
             <section id="actions-section" class="config-section">
                 <div class="button-group center">
@@ -138,6 +171,7 @@
     <!-- Toast notification -->
     <div id="toast" class="toast hidden"></div>
 
+    <script src="js/sound.js"></script>
     <script src="js/configManager.js"></script>
     <script src="js/configPage.js"></script>
 </body>
